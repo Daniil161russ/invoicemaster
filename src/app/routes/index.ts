@@ -1,14 +1,18 @@
 import { createMemoryHistory, createRouter } from "vue-router";
-
-import HomePage from "@/pages/HomePage/HomePage.vue";
-import CustomersPage from "@/pages/CustomersPage/CustomersPage.vue";
-
-const routes = [
-  { path: "/", component: HomePage },
-  { path: "/customers", component: CustomersPage },
-];
+import { loadLayoutMiddleware } from "@/app/routes/middleware";
 
 export const router = createRouter({
   history: createMemoryHistory(),
-  routes,
+  routes: [
+    {
+      path: "/",
+      component: () => import("@/pages/HomePage/HomePage.vue"),
+    },
+    {
+      path: "/customers",
+      component: () => import("@/pages/CustomersPage/CustomersPage.vue"),
+    },
+  ],
 });
+
+router.beforeEach(loadLayoutMiddleware);

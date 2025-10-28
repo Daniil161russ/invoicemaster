@@ -1,13 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import AppLayout from "@/app/ui/AppLayout.vue";
+</script>
 
 <template>
-  <h1>Hello App!</h1>
-  <p><strong>Current route path:</strong> {{ $route.fullPath }}</p>
-  <nav>
-    <RouterLink to="/">Go to Home</RouterLink>
-    <RouterLink to="/customers">Go to customers</RouterLink>
-  </nav>
-  <main>
-    <RouterView />
-  </main>
+  <AppLayout>
+    <RouterView v-slot="{ Component }">
+      <component :is="Component" />
+    </RouterView>
+  </AppLayout>
 </template>
