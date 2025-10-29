@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { reactive, ref } from "vue";
 
-import { ElButton, ElFormItem, ElInput, ElForm } from "element-plus";
+import {
+  ElButton,
+  ElFormItem,
+  ElInput,
+  ElForm,
+  ElNotification,
+} from "element-plus";
 import type { FormInstance, FormRules } from "element-plus";
 
 import { auth } from "@/shared/lib/firebase";
@@ -46,13 +52,18 @@ const submitForm = async (formEl: FormInstance | undefined) => {
           // Signed up
           const user = userCredential.user;
           console.log("user", user);
-
-          // ...
+          ElNotification({
+            title: "Успешно",
+            message: "Вы успешно создали пользователя",
+            type: "success",
+          });
         })
         .catch((error) => {
-          const errorCode = error.code;
-          const errorMessage = error.message;
-          // ..
+          ElNotification({
+            title: "Ошибка",
+            message: error.message,
+            type: "error",
+          });
         });
     } else {
       console.log("error submit!", fields);

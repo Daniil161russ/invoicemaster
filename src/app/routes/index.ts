@@ -2,6 +2,22 @@ import { createMemoryHistory, createRouter } from "vue-router";
 import { loadLayoutMiddleware } from "@/app/routes/middleware";
 import { AppLayoutsEnum } from "@/app/ui/layouts.types";
 
+import { useAuth } from "@/shared/store/auth.store";
+
+const requireAuth = (to: any, from: any, next: any) => {
+  const { currentUser, isAuthReady } = useAuth();
+
+  const waitForAuth = () => {
+    if (isAuthReady.value) {
+      currentUser.value ? next() : next("/sign-in");
+    } else {
+      setTimeout(waitForAuth, 50);
+    }
+  };
+
+  waitForAuth();
+};
+
 export const router = createRouter({
   history: createMemoryHistory(),
   routes: [
@@ -9,11 +25,13 @@ export const router = createRouter({
       name: "home",
       path: "/",
       component: () => import("@/pages/HomePage/HomePage.vue"),
+      beforeEnter: requireAuth,
     },
     {
       name: "customers",
       path: "/customers",
       component: () => import("@/pages/CustomersPage/CustomersPage.vue"),
+      beforeEnter: requireAuth,
     },
     {
       name: "signUp",

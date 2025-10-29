@@ -1,4 +1,30 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ElNotification } from "element-plus";
+
+import { auth } from "@/shared/lib/firebase";
+import { signOut } from "firebase/auth";
+
+import { router } from "@/app/routes";
+
+const signOutHandler = () => {
+  signOut(auth)
+    .then(() => {
+      router.push({ name: "signIn" });
+      ElNotification({
+        title: "Успешно",
+        message: "Вы успешно вышли",
+        type: "success",
+      });
+    })
+    .catch(() => {
+      ElNotification({
+        title: "Ошибка",
+        message: "Произошла ошибка",
+        type: "error",
+      });
+    });
+};
+</script>
 
 <template>
   <div
@@ -7,11 +33,9 @@
     <div class="flex items-center gap-2.5">
       <RouterLink :to="{ name: 'home' }">Home</RouterLink>
       <RouterLink :to="{ name: 'customers' }">Customers</RouterLink>
-      <RouterLink :to="{ name: 'signUp' }">Sign Up</RouterLink>
-      <RouterLink :to="{ name: 'signIn' }">Sign In</RouterLink>
     </div>
     <div class="flex items-center gap-2.5">
-      <span>Выход</span>
+      <span class="cursor-pointer" @click="signOutHandler">Выход</span>
     </div>
   </div>
 </template>

@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import { reactive, ref } from "vue";
 
-import { ElButton, ElFormItem, ElInput, ElForm } from "element-plus";
+import {
+  ElButton,
+  ElFormItem,
+  ElInput,
+  ElForm,
+  ElNotification,
+} from "element-plus";
 import type { FormInstance, FormRules } from "element-plus";
 
+import { router } from "@/app/routes";
 import { auth } from "@/shared/lib/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
 
@@ -43,16 +50,22 @@ const submitForm = async (formEl: FormInstance | undefined) => {
     if (valid) {
       signInWithEmailAndPassword(auth, loginForm.email, loginForm.password)
         .then((userCredential) => {
-          // Signed up
           const user = userCredential.user;
           console.log("user", user);
+          router.push({ name: "home" });
 
-          // ...
+          ElNotification({
+            title: "Успешно",
+            message: "Вы успешно вышли",
+            type: "success",
+          });
         })
         .catch((error) => {
-          const errorCode = error.code;
-          const errorMessage = error.message;
-          // ..
+          ElNotification({
+            title: "Ошибка",
+            message: error.message,
+            type: "error",
+          });
         });
     } else {
       console.log("error submit!", fields);
