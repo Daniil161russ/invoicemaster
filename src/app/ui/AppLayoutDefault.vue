@@ -4,7 +4,7 @@ import Header from "@/widgets/Header/Header.vue";
 
 <template>
   <Header />
-  <main>
+  <main class="content">
     <RouterView />
   </main>
 </template>
