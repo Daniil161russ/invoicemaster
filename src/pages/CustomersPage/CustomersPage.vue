@@ -1,5 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div>Customers</div>
+  <div class="m-2">
+    <RouterView />
+  </div>
 </template>

@@ -1,4 +1,4 @@
-import { createMemoryHistory, createRouter } from "vue-router";
+import { createWebHistory, createRouter } from "vue-router";
 import { loadLayoutMiddleware } from "@/app/routes/middleware";
 import { AppLayoutsEnum } from "@/app/ui/layouts.types";
 
@@ -19,7 +19,7 @@ const requireAuth = (to: any, from: any, next: any) => {
 };
 
 export const router = createRouter({
-  history: createMemoryHistory(),
+  history: createWebHistory(),
   routes: [
     {
       name: "home",
@@ -32,6 +32,20 @@ export const router = createRouter({
       path: "/customers",
       component: () => import("@/pages/CustomersPage/CustomersPage.vue"),
       beforeEnter: requireAuth,
+      children: [
+        {
+          name: "customer_table",
+          path: "",
+          component: () =>
+            import("@/pages/CustomersPage/CustomerTablePage.vue"),
+        },
+        {
+          name: "customer_create",
+          path: "create",
+          component: () =>
+            import("@/pages/CustomersPage/CustomerCreatePage.vue"),
+        },
+      ],
     },
     {
       name: "signUp",
