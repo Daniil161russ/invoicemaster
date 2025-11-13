@@ -31,8 +31,8 @@ const signOutHandler = () => {
     class="w-full h-14 px-2.5 flex items-center justify-between bg-blue-600 text-white"
   >
     <div class="flex items-center gap-2.5">
-      <RouterLink :to="{ name: 'home' }">Home</RouterLink>
-      <RouterLink :to="{ name: 'customer_table' }">Customers</RouterLink>
+      <RouterLink :to="{ name: 'home' }">Главная</RouterLink>
+      <RouterLink :to="{ name: 'customer_table' }">Клиенты</RouterLink>
     </div>
     <div class="flex items-center gap-2.5">
       <span class="cursor-pointer" @click="signOutHandler">Выход</span>

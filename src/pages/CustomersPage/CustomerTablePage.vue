@@ -5,7 +5,7 @@ import { router } from "@/app/routes";
 
 const customersData = [
   {
-    name: "",
+    name: "ИП Иванов",
     inn: 111,
     orgn: 222,
     email: "test@test.ru",
@@ -26,7 +26,7 @@ const customersData = [
     legal_address: "legal address",
   },
   {
-    name: "",
+    name: "ИП Иванов",
     inn: 111,
     orgn: 222,
     email: "test@test.ru",
@@ -47,7 +47,7 @@ const customersData = [
     legal_address: "legal address",
   },
   {
-    name: "",
+    name: "ИП Иванов",
     inn: 111,
     orgn: 222,
     email: "test@test.ru",
