@@ -1,30 +1,21 @@
 <script setup lang="ts">
 import { reactive, ref } from "vue";
+import { collection, addDoc } from "firebase/firestore";
 
-import { ElForm, ElFormItem, ElInput, ElButton } from "element-plus";
+import { db } from "@/shared/lib/firebase";
+
+import {
+  ElForm,
+  ElFormItem,
+  ElInput,
+  ElButton,
+  ElNotification,
+} from "element-plus";
 import type { FormInstance, FormRules } from "element-plus";
-
-interface RuleForm {
-  name: string;
-  email: string;
-  phone: string;
-  inn: number | null;
-  ogrn: number | null;
-  passport_series: number | null;
-  passport_number: number | null;
-  issued: string;
-  issued_date: string;
-  division_number: number | null;
-  correspondent_account: number | null;
-  payment_account: number | null;
-  bank_name: string;
-  bic: number | null;
-  registration_address: string;
-  legal_address: string;
-}
+import type { Customer } from "./customer.model";
 
 const ruleFormRef = ref<FormInstance>();
-const ruleForm = reactive<RuleForm>({
+const ruleForm = reactive<Customer>({
   name: "",
   email: "",
   phone: "",
@@ -41,9 +32,11 @@ const ruleForm = reactive<RuleForm>({
   bic: null,
   registration_address: "",
   legal_address: "",
+  contract_number: null,
+  contract_date: "",
 });
 
-const rules = reactive<FormRules<RuleForm>>({
+const rules = reactive<FormRules<Customer>>({
   name: [
     {
       required: true,
@@ -79,7 +72,7 @@ const rules = reactive<FormRules<RuleForm>>({
   ogrn: [
     { required: true, message: "Пожалуйста введите ОГРН", trigger: "blur" },
     {
-      pattern: /^\d{13}$/,
+      pattern: /^\d{15}$/,
       message: "ОГРН должен содержать 13 цифр",
       trigger: "blur",
     },
@@ -179,13 +172,24 @@ const rules = reactive<FormRules<RuleForm>>({
   legal_address: [
     { required: true, message: "Пожалуйста введите телефон", trigger: "blur" },
   ],
+  contract_number: [
+    { required: true, message: "Пожалуйста введите номер договора", trigger: "blur" },
+  ],
+  contract_date: [
+    { required: true, message: "Пожалуйста введите дату составления договора", trigger: "blur" },
+  ],
 });
 
 const submitForm = async (formEl: FormInstance | undefined) => {
   if (!formEl) return;
-  await formEl.validate((valid, fields) => {
+  await formEl.validate(async (valid, fields) => {
     if (valid) {
-      console.log("submit!");
+      const newCustomer = await addDoc(collection(db, "customers"), ruleForm);
+      ElNotification({
+        title: "Успешно",
+        message: `Вы успешно создали клиента ${newCustomer.id}`,
+        type: "success",
+      });
     } else {
       console.log("error submit!", fields);
     }
@@ -207,7 +211,7 @@ const resetForm = (formEl: FormInstance | undefined) => {
       :rules="rules"
       label-width="auto"
       label-position="top"
-      class="flex flex-wrap gap-2.5 justify-between"
+      class="flex flex-wrap gap-2 justify-between"
     >
       <el-form-item label="Название организации" prop="name" style="width: 48%">
         <el-input v-model="ruleForm.name" />
@@ -276,6 +280,13 @@ const resetForm = (formEl: FormInstance | undefined) => {
       </el-form-item>
       <el-form-item label="Юр. адрес" prop="legal_address" style="width: 48%">
         <el-input v-model="ruleForm.legal_address" />
+      </el-form-item>
+
+      <el-form-item label="Номер договора" prop="contract_number" style="width: 48%">
+        <el-input v-model="ruleForm.contract_number" />
+      </el-form-item>
+      <el-form-item label="Дата договора" prop="contract_date" style="width: 48%">
+        <el-input v-model="ruleForm.contract_date" />
       </el-form-item>
 
       <el-form-item>
